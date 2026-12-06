@@ -13,11 +13,6 @@ const load = async () => {
 
 export const handler = async (event) => {
   if (!domains || Date.now() - loadedAt > 86400000) await load();
-  const email = event.queryStringParameters?.email || "";
-  const domain = email.split("@")[1]?.toLowerCase();
-  return {
-    statusCode: 200,
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ disposable: domains.has(domain) }),
-  };
+  const domain = (event.email || "").split("@")[1]?.toLowerCase();
+  return { disposable: domains.has(domain) };
 };
